@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextzeny Business Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: black; color: white; margin: 0; overflow-x: hidden; }
+        .emerald-shadow { box-shadow: 0 0 40px -10px rgba(16,185,129,0.6); }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px; width: 24px;
+            border-radius: 50%; background: #10b981;
+            cursor: pointer; box-shadow: 0 0 15px rgba(16, 185, 129, 0.7);
+            border: 2px solid white;
+        }
+        .glass { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; }
+        .titan-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease-out, opacity 0.5s; opacity: 0; }
+        .titan-open .titan-content { grid-template-rows: 1fr; opacity: 1; margin-top: 1.5rem; }
+        @keyframes pulse-custom { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .animate-pulse-custom { animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        /* Smooth transitions for toggle */
+        .toggle-transition { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="selection:bg-emerald-500 selection:text-black">
+
+    <!-- LANDING GATE -->
+    <div id="gate" class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-xl transition-all duration-1000">
+            <div class="text-8xl mb-8 animate-bounce">👋</div>
+            <h1 class="text-5xl md:text-6xl font-black mb-6 uppercase tracking-tight italic-none">Hi, I'm Max!</h1>
+            <p class="text-xl md:text-2xl font-black mb-10 leading-relaxed uppercase opacity-80">
+                I hope you're having a great day. I've designed this community to help you build a real digital business with zero stress.
+            </p>
+            <button onclick="enterSite()" class="w-full md:w-80 bg-emerald-500 text-black font-black text-2xl py-6 rounded-2xl hover:bg-emerald-400 transition-all emerald-shadow active:scale-95 uppercase tracking-wider">
+                Show Me The Blueprint
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="hidden">
+        <!-- NAV -->
+        <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
+                <div class="text-2xl md:text-3xl font-black tracking-tighter">
+                    NEXT<span class="text-emerald-500 underline decoration-4 underline-offset-8">ZENY</span>
+                </div>
+                <a href="https://maxkael.gumroad.com/l/TheAiaudit" target="_blank" onclick="playClick()" class="bg-emerald-500 text-black font-black px-6 md:px-8 py-2.5 md:py-3 rounded-xl hover:bg-emerald-400 transition-all uppercase text-sm shadow-lg active:scale-95">
+                    Join Now
+                </a>
+            </div>
+        </nav>
+
+        <!-- CALCULATOR -->
+        <section class="max-w-7xl mx-auto px-6 py-12 md:py-24 text-center">
+            <h1 class="text-5xl md:text-8xl font-black mb-10 uppercase leading-none tracking-tighter">
+                Are You <span class="text-emerald-500">Ready?</span>
+            </h1>
+            
+            <div class="glass max-w-4xl mx-auto bg-gradient-to-b from-[#0a0a0a] to-[#050505] border-emerald-500/20 py-12 md:py-20 relative overflow-hidden">
+                <div class="max-w-2xl mx-auto space-y-12 px-6 relative z-10">
+                    <div>
+                        <p class="text-gray-500 text-xs md:text-sm font-black uppercase tracking-[0.3em] mb-4">Projected Monthly Revenue</p>
+                        <div id="revenue-display" class="font-black font-mono tracking-tighter drop-shadow-[0_0_30px_rgba(16,185,129,0.3)] transition-all duration-300" style="font-size: clamp(3.5rem, 18vw, 9rem); line-height: 0.85;">
+                            $7,750
+                        </div>
+                    </div>
+                    
+                    <div class="px-4">
+                        <input type="range" id="fan-slider" min="100" max="5000" step="100" value="500" oninput="updateRevenue()" class="w-full h-4 bg-gray-800 rounded-full appearance-none cursor-pointer">
+                        <div class="flex justify-between text-[10px] md:text-xs text-gray-500 font-black uppercase mt-6 tracking-[0.2em]">
+                            <span>Beginner</span>
+                            <span class="hidden md:inline">Professional</span>
+                            <span>God Mode</span>
+                        </div>
+                    </div>
+
+                    <!-- TIP BOT TOGGLE -->
+                    <div onclick="toggleWhale()" class="flex items-center justify-between p-5 md:p-6 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-500 group cursor-pointer bg-white/5" id="whale-card">
+                        <div class="flex items-center gap-4 text-left">
+                            <div id="whale-icon-bg" class="bg-gray-800 p-3 md:p-4 rounded-xl toggle-transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-2 2.5h3L12 13h1l-4 9 1-9h-1z"/></svg>
+                            </div>
+                            <div>
+                                <p id="whale-text" class="font-black text-base md:text-lg uppercase text-gray-400 toggle-transition">Activate VIP Tip-Bot</p>
+                                <p class="text-[10px] md:text-sm text-gray-500 mt-1">Enable high-ticket fan monetization</p>
+                            </div>
+                        </div>
+                        <div id="whale-toggle-bg" class="w-14 md:w-16 h-7 md:h-8 rounded-full p-1.5 transition-colors bg-gray-700 toggle-transition">
+                            <div id="whale-knob" class="w-4 md:w-5 h-4 md:h-5 bg-white rounded-full toggle-transition"></div>
+                        </div>
+                    </div>
+
+                    <button id="claim-btn" onclick="handleClaim()" class="w-full bg-emerald-500 text-black font-black text-xl md:text-2xl py-5 md:py-8 rounded-2xl transition-all hover:bg-emerald-400 active:scale-95 uppercase tracking-tighter flex items-center justify-center gap-4 shadow-2xl">
+                        CLAIM THIS INCOME
+                    </button>
+                </div>
+            </div>
+            <p class="mt-10 text-emerald-400 font-black text-base md:text-lg uppercase tracking-wide animate-pulse-custom">
+                You can be the next success story. Start building today.
+            </p>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-8">
+            <div class="glass p-10 group hover:border-emerald-500/20">
+                <div class="bg-emerald-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8 border border-emerald-500/20 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black mb-6 uppercase tracking-tight">What is an AI Influencer?</h3>
+                <p class="text-gray-400 text-lg leading-relaxed">A digital character created with AI that operates as a real person. They work 24/7 without burnout, and you keep 100% of the revenue.</p>
+            </div>
+            <div class="glass p-10 group hover:border-emerald-500/20">
+                <div class="bg-emerald-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8 border border-emerald-500/20 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black mb-6 uppercase tracking-tight">How do I earn?</h3>
+                <p class="text-gray-400 text-lg leading-relaxed">Income comes from subscriptions and brand deals. We teach you the "Architecture" to automate everything so cash flow is passive.</p>
+            </div>
+        </section>
+
+        <!-- TITANS -->
+        <section class="max-w-7xl mx-auto px-6 py-24">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter">Real World Results</h2>
+                <p class="text-gray-500 mt-4 text-lg font-black uppercase tracking-widest">Generating millions for their owners.</p>
+            </div>
+            <div id="titans-container" class="max-w-4xl mx-auto space-y-6"></div>
+        </section>
+
+        <!-- PRODUCT -->
+        <section class="max-w-7xl mx-auto px-6 py-24">
+            <div class="glass bg-[#0a0a0a] border-2 border-emerald-500/40 p-8 md:p-20 rounded-[3rem] relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+                    <div class="flex-1">
+                        <div class="inline-block bg-emerald-500 text-black font-black text-[10px] px-5 py-2 rounded-full uppercase tracking-[0.3em] mb-8">Instant Access</div>
+                        <h2 class="text-5xl md:text-7xl font-black mb-10 uppercase tracking-tighter">What You'll <span class="text-emerald-500 underline">Unlock</span></h2>
+                        <ul class="space-y-8 text-left">
+                            <li class="flex gap-4 group">
+                                <div class="bg-emerald-500 text-black p-1 rounded-lg h-8 w-8 flex items-center justify-center shrink-0">✓</div>
+                                <div><b class="text-xl md:text-2xl uppercase font-black">1. The Masterclass PDF</b><p class="text-gray-500 mt-1 text-lg">Your foundation: Zero to $10,000/month scaling strategy.</p></div>
+                            </li>
+                            <li class="flex gap-4 group">
+                                <div class="bg-emerald-500 text-black p-1 rounded-lg h-8 w-8 flex items-center justify-center shrink-0">✓</div>
+                                <div><b class="text-xl md:text-2xl uppercase font-black">2. The 7-Day Action Plan</b><p class="text-gray-500 mt-1 text-lg">Daily checklist to move you from idea to first dollar in 1 week.</p></div>
+                            </li>
+                            <li class="flex gap-4 group">
+                                <div class="bg-emerald-500 text-black p-1 rounded-lg h-8 w-8 flex items-center justify-center shrink-0">✓</div>
+                                <div><b class="text-xl md:text-2xl uppercase font-black">3. The Architecture PDF</b><p class="text-gray-500 mt-1 text-lg">The tech blueprint for automating chats & managing multiple models.</p></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="w-full lg:w-96 glass bg-[#0f0f0f] p-10 text-center relative shadow-2xl border-white/20">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white text-black px-6 py-2 font-black rounded-xl text-lg shadow-xl">ONE-TIME</div>
+                        <div class="text-gray-600 line-through text-2xl mt-4 font-bold">$147.00</div>
+                        <div class="text-8xl font-black text-emerald-500 my-4 tracking-tighter leading-none">$27</div>
+                        <a href="https://maxkael.gumroad.com/l/TheAiaudit" target="_blank" onclick="playClick()" class="block w-full bg-emerald-500 text-black font-black py-6 rounded-2xl hover:bg-emerald-400 transition-all uppercase text-xl md:text-2xl shadow-emerald-500/20">Get Access Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="max-w-5xl mx-auto px-6 py-24">
+            <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter text-center mb-16">Common Questions</h2>
+            <div id="faq-container" class="grid md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- GUILT NOTE & FINAL CTA -->
+        <section class="max-w-4xl mx-auto px-6 py-24 text-center">
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent mb-16"></div>
+            <p class="text-gray-400 text-xl md:text-2xl italic font-medium leading-relaxed uppercase opacity-80 tracking-tight">
+                "If you don't take action today, you'll miss out on the greatest transfer of wealth in the creator economy. While others build digital empires and automated cash flows, you'll still be wondering 'what if'. Don't let 2026 be another year of watching from the sidelines. Your future self is waiting for you to press the button."
+            </p>
+            <div class="mt-12">
+                <a href="https://maxkael.gumroad.com/l/TheAiaudit" target="_blank" onclick="playClick()" class="inline-block bg-white text-black font-black px-12 py-5 rounded-2xl hover:bg-gray-200 transition-all uppercase text-xl shadow-2xl animate-pulse-custom">
+                    Stop Waiting. Start Building.
+                </a>
+            </div>
+        </section>
+
+        <footer class="text-center py-20 border-t border-white/5 opacity-50 text-[10px] uppercase font-black tracking-[0.5em]">
+            NEXTZENY BUSINESS PROTOCOL © 2026 • BUILT FOR THOSE WHO EXECUTE
+        </footer>
+    </div>
+
+    <script>
+        // SFX ENGINE
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, dur, vol) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + dur);
+        }
+        const playClick = () => playTone(400, 'sine', 0.15, 0.12);
+        const playTick = () => playTone(900, 'sine', 0.04, 0.04);
+        const playCash = () => { playTone(1400, 'sine', 0.1, 0.1); setTimeout(() => playTone(2200, 'sine', 0.35, 0.1), 80); };
+
+        let whaleMode = false;
+
+        function enterSite() {
+            playClick();
+            document.getElementById('gate').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function updateRevenue() {
+            playTick();
+            const fans = document.getElementById('fan-slider').value;
+            const rate = whaleMode ? 22.5 : 15.5;
+            const earnings = Math.floor(fans * rate);
+            document.getElementById('revenue-display').innerText = '$' + earnings.toLocaleString();
+        }
+
+        function toggleWhale() {
+            playClick();
+            whaleMode = !whaleMode;
+            const card = document.getElementById('whale-card');
+            const iconBg = document.getElementById('whale-icon-bg');
+            const text = document.getElementById('whale-text');
+            const toggleBg = document.getElementById('whale-toggle-bg');
+            const knob = document.getElementById('whale-knob');
+
+            if(whaleMode) {
+                card.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                iconBg.classList.replace('bg-gray-800', 'bg-emerald-500');
+                iconBg.classList.add('text-black');
+                text.classList.replace('text-gray-400', 'text-white');
+                toggleBg.classList.replace('bg-gray-700', 'bg-emerald-500');
+                knob.classList.add('translate-x-7', 'md:translate-x-8');
+            } else {
+                card.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+                iconBg.classList.replace('bg-emerald-500', 'bg-gray-800');
+                iconBg.classList.remove('text-black');
+                text.classList.replace('text-white', 'text-gray-400');
+                toggleBg.classList.replace('bg-emerald-500', 'bg-gray-700');
+                knob.classList.remove('translate-x-7', 'md:translate-x-8');
+            }
+            updateRevenue();
+        }
+
+        function handleClaim() {
+            const btn = document.getElementById('claim-btn');
+            playCash();
+            btn.disabled = true;
+            btn.innerText = "PROCESSING SECURELY...";
+            btn.classList.add('animate-pulse', 'bg-white');
+            
+            setTimeout(() => {
+                btn.classList.replace('bg-white', 'bg-red-600');
+                btn.classList.remove('animate-pulse');
+                btn.style.color = 'white';
+                btn.innerText = "ONLY IF YOU TAKE ACTION!";
+            }, 1200);
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-emerald-500');
+                btn.style.color = 'black';
+                btn.innerText = "CLAIM THIS INCOME";
+            }, 4500);
+        }
+
+        // TITANS DATA
+        const titans = [
+            { name: "Aitana Lopez", sub: "Fitness Icon", cash: "$11,000 / Month", bio: "The world's most famous Spanish virtual model. She has over 300k followers and works with global supplement brands without ever being real." },
+            { name: "Lil Miquela", sub: "Fashion Pioneer", cash: "$10M+ Total", bio: "A digital entity with deals with Prada, Samsung, and Calvin Klein. She is the gold standard of what's possible in the character economy." },
+            { name: "Rozy", sub: "Virtual Traveler", cash: "$1.5M+ Year", bio: "South Korea's first virtual celebrity. She earns millions from commercials and travel campaigns, operating 24/7 without needing a break." }
+        ];
+
+        const titansContainer = document.getElementById('titans-container');
+        titans.forEach((t) => {
+            const div = document.createElement('div');
+            div.className = "glass p-6 md:p-10 cursor-pointer transition-all hover:border-emerald-500/30";
+            div.innerHTML = `
+                <div class="flex justify-between items-center" onclick="this.parentElement.classList.toggle('titan-open'); playTick();">
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-black uppercase tracking-tight">${t.name}</h3>
+                        <p class="text-emerald-500 text-xs font-black uppercase tracking-widest mt-2">${t.cash} • ${t.sub}</p>
+                    </div>
+                    <div class="text-emerald-500 text-xl">＋</div>
+                </div>
+                <div class="titan-content"><div class="pt-6 border-t border-white/10 text-gray-400 text-lg md:text-xl leading-relaxed">${t.bio}</div></div>
+            `;
+            titansContainer
